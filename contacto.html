@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Yoga Armonía</title>
+    
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Estilos del Chatbot N8N -->
+    <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+    
+    <style>
+        :root {
+            --rosa: #ff85a2;
+            --rosa-claro: #ffe6ee;
+            --morado: #e84393;
+            --rosa-oscuro: #d81b60;
+            --texto: #5a3d5c;
+        }
+
+        body {
+            background: #fff5f7;
+            font-family: 'Segoe UI', sans-serif;
+            color: var(--texto);
+        }
+
+        /* NAVBAR ROSADA */
+        .navbar {
+            background: linear-gradient(135deg, var(--rosa) 0%, var(--morado) 100%);
+            box-shadow: 0 4px 15px rgba(232, 67, 147, 0.2);
+        }
+        .nav-link {
+            font-weight: bold;
+            color: white !important;
+            padding: 10px 15px !important;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            color: white !important;
+        }
+        .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .navbar-brand {
+            font-weight: bold;
+            color: white !important;
+            font-size: 1.5rem;
+        }
+        .navbar-brand::before {
+            content: "🌸 ";
+        }
+
+        /* TÍTULO PRINCIPAL */
+        .main-title {
+            color: var(--morado);
+            text-align: center;
+            margin: 40px 0;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        .main-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--rosa), var(--morado));
+            border-radius: 2px;
+        }
+
+        /* TARJETAS DE CONTACTO */
+        .contact-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 8px 25px rgba(216, 27, 96, 0.1);
+            border: 1px solid var(--rosa-claro);
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(216, 27, 96, 0.15);
+        }
+
+        /* ICONOS SOCIALES */
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            transition: all 0.3s;
+        }
+        .social-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: linear-gradient(135deg, var(--rosa) 0%, var(--morado) 100%);
+            padding: 25px;
+            color: white;
+            text-align: center;
+            margin-top: 60px;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        .footer::before {
+            content: "🌸 🌸 🌸";
+            position: absolute;
+            top: 10px;
+            left: 0;
+            right: 0;
+            opacity: 0.3;
+            font-size: 24px;
+        }
+        
+        /* FORMULARIOS */
+        .form-control {
+            border-radius: 12px;
+            border: 2px solid var(--rosa-claro);
+            padding: 15px;
+            font-size: 16px;
+            background-color: #fff9fb;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--rosa);
+            box-shadow: 0 0 0 0.3rem rgba(255, 133, 162, 0.25);
+            background-color: white;
+        }
+        
+        /* BOTÓN PRINCIPAL */
+        .btn-contacto {
+            background: linear-gradient(135deg, var(--rosa) 0%, var(--morado) 100%);
+            color: white;
+            font-weight: bold;
+            padding: 16px 40px;
+            border-radius: 12px;
+            border: none;
+            transition: all 0.4s;
+            width: 100%;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-contacto::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-contacto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(232, 67, 147, 0.4);
+        }
+        
+        .btn-contacto:hover::before {
+            left: 100%;
+        }
+        
+        /* BOTÓN TELEGRAM */
+        .telegram-btn {
+            background: #0088cc;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .telegram-btn:hover {
+            background: #0077b5;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 136, 204, 0.3);
+        }
+        
+        /* TARJETA DE INFORMACIÓN DE CONTACTO */
+        .contact-info-card {
+            background: linear-gradient(135deg, var(--rosa-claro) 0%, white 100%);
+            border-left: 5px solid var(--morado);
+            position: relative;
+        }
+        
+        .contact-info-card::before {
+            content: "💝";
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            font-size: 40px;
+            opacity: 0.2;
+        }
+        
+        /* TARJETAS SOCIALES */
+        .social-card {
+            background: white;
+            border: 2px solid var(--rosa-claro);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.4s;
+            height: 100%;
+        }
+        
+        .social-card:hover {
+            border-color: var(--rosa);
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(216, 27, 96, 0.15);
+        }
+        
+        /* MARCADOR REQUERIDO */
+        .required::after {
+            content: " *";
+            color: #ff4757;
+        }
+        
+        /* BOTÓN FLOTANTE DE TELEGRAM */
+        .floating-telegram {
+            position: fixed;
+            width: 70px;
+            height: 70px;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #0088cc, #0077b5);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 6px 20px rgba(0, 136, 204, 0.4);
+            z-index: 1000;
+            transition: all 0.4s;
+            text-decoration: none;
+        }
+        
+        .floating-telegram:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 10px 30px rgba(0, 136, 204, 0.6);
+            color: white;
+        }
+        
+        /* DECORACIÓN FLORAL */
+        .floral-decoration {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .floral-decoration::before {
+            content: "🌸";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            font-size: 30px;
+            opacity: 0.3;
+        }
+        
+        /* MAPA */
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid var(--rosa-claro);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        /* ANIMACIONES */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .contact-card {
+                padding: 20px;
+            }
+            
+            .floating-telegram {
+                width: 60px;
+                height: 60px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 28px;
+            }
+            
+            .main-title {
+                font-size: 1.8rem;
+                margin: 30px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg shadow">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Yoga Armonía</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Inicio</a></li>
+                    <li class="nav-item"><a href="registro.html" class="nav-link">Registro</a></li>
+                    <li class="nav-item"><a href="buscar.html" class="nav-link">Buscar</a></li>
+                    <li class="nav-item"><a href="contacto.html" class="nav-link active">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h1 class="main-title">
+            <i class="fas fa-comments me-2"></i>Contáctanos
+        </h1>
+        
+        <div class="row">
+            <!-- COLUMNA IZQUIERDA: Formulario de contacto -->
+            <div class="col-lg-6 mb-4">
+                <div class="contact-card floral-decoration animate-card">
+                    <h3 class="mb-4" style="color: var(--morado);">
+                        <i class="fas fa-envelope me-2"></i>Envíanos un mensaje
+                    </h3>
+                    
+                    <!-- FORMULARIO CON CONEXIÓN A N8N -->
+                    <form id="contactForm">
+                        <div class="mb-4">
+                            <label for="nombre" class="form-label required">Nombre completo</label>
+                            <input type="text" class="form-control" id="nombre" name="nombre" 
+                                   placeholder="Tu nombre completo" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="email" class="form-label required">Correo electrónico</label>
+                            <input type="email" class="form-control" id="email" name="email" 
+                                   placeholder="ejemplo@email.com" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="telegram" class="form-label">
+                                <i class="fab fa-telegram me-1" style="color: #0088cc;"></i>Usuario de Telegram (opcional)
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text" style="background: var(--rosa-claro); color: var(--morado);">@</span>
+                                <input type="text" class="form-control" id="telegram" name="telegram" 
+                                       placeholder="tu_usuario">
+                            </div>
+                            <div class="form-text" style="color: var(--texto);">
+                                <i class="fas fa-info-circle me-1" style="color: var(--morado);"></i>
+                                Te enviaremos notificaciones de clases y contenido exclusivo
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="mensaje" class="form-label required">Mensaje</label>
+                            <textarea class="form-control" id="mensaje" name="mensaje" 
+                                      rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-contacto">
+                            <i class="fas fa-paper-plane me-2"></i>Enviar mensaje
+                        </button>
+                        
+                        <div class="form-text text-center mt-3" style="color: var(--texto);">
+                            <i class="fas fa-shield-alt me-1" style="color: var(--morado);"></i>
+                            Tu información está protegida y no será compartida
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- COLUMNA DERECHA: Información y redes -->
+            <div class="col-lg-6">
+                <!-- Información de contacto -->
+                <div class="contact-card contact-info-card animate-card" style="animation-delay: 0.2s;">
+                    <h3 class="mb-4" style="color: var(--morado);">
+                        <i class="fas fa-info-circle me-2"></i>Información de contacto
+                    </h3>
+                    
+                    <div class="mb-4">
+                        <h5><i class="fas fa-map-marker-alt me-2" style="color: var(--morado);"></i>Dirección</h5>
+                        <p>Calle Yoga 123, Centro, Ciudad</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5><i class="fas fa-phone me-2" style="color: var(--morado);"></i>Teléfono</h5>
+                        <p>+593 95 912 2527</p>
+                        <a href="tel:+593959122527" class="btn btn-sm" 
+                           style="background: var(--rosa); color: white;">
+                            <i class="fas fa-phone me-1"></i>Llamar ahora
+                        </a>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5><i class="fas fa-envelope me-2" style="color: var(--morado);"></i>Email</h5>
+                        <p>info@yogaarmonia.com</p>
+                        <a href="mailto:info@yogaarmonia.com" class="btn btn-sm" 
+                           style="background: var(--morado); color: white;">
+                            <i class="fas fa-envelope me-1"></i>Escribir email
+                        </a>
+                    </div>
+                    
+                    <div>
+                        <h5><i class="fas fa-clock me-2" style="color: var(--morado);"></i>Horario de atención</h5>
+                        <p class="mb-1">Lunes a Viernes: 6:00 AM - 8:00 PM</p>
+                        <p class="mb-1">Sábados: 8:00 AM - 2:00 PM</p>
+                        <p class="mb-0">Domingos: Cerrado</p>
+                    </div>
+                </div>
+                
+                <!-- Redes Sociales -->
+                <div class="contact-card mt-4 animate-card" style="animation-delay: 0.4s;">
+                    <h3 class="mb-4" style="color: var(--morado);">
+                        <i class="fas fa-share-alt me-2"></i>Síguenos en redes
+                    </h3>
+                    
+                    <div class="row g-3">
+                        <!-- Telegram -->
+                        <div class="col-md-6">
+                            <div class="social-card">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="social-icon me-3" style="background: #0088cc;">
+                                        <i class="fab fa-telegram"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-0">Telegram</h5>
+                                    </div>
+                                </div>
+                                <p class="mb-2 small">@IsabelSalas1_bot</p>
+                                <a href="https://t.me/IsabelSalas1_bot" target="_blank" 
+                                   class="telegram-btn btn-sm">
+                                    <i class="fab fa-telegram me-1"></i>Abrir chat
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- WhatsApp -->
+                        <div class="col-md-6">
+                            <div class="social-card">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="social-icon me-3" style="background: #25D366;">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-0">WhatsApp</h5>
+                                    </div>
+                                </div>
+                                <p class="mb-2 small">+593 95 912 2527</p>
+                                <a href="https://wa.me/593959122527" target="_blank" 
+                                   class="btn btn-sm" style="background: #25D366; color: white;">
+                                    <i class="fab fa-whatsapp me-1"></i>Chatear
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Facebook -->
+                        <div class="col-md-6">
+                            <div class="social-card">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="social-icon me-3" style="background: #3b5998;">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-0">Facebook</h5>
+                                    </div>
+                                </div>
+                                <p class="mb-2 small">/YogaArmonia</p>
+                                <a href="https://facebook.com/YogaArmonia" target="_blank" 
+                                   class="btn btn-sm" style="background: #3b5998; color: white;">
+                                    <i class="fab fa-facebook-f me-1"></i>Visitar
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Instagram -->
+                        <div class="col-md-6">
+                            <div class="social-card">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="social-icon me-3" style="background: linear-gradient(45deg, #405DE6, #833AB4);">
+                                        <i class="fab fa-instagram"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-0">Instagram</h5>
+                                    </div>
+                                </div>
+                                <p class="mb-2 small">@yoga_armonia</p>
+                                <a href="https://instagram.com/yoga_armonia" target="_blank" 
+                                   class="btn btn-sm" style="background: linear-gradient(45deg, #405DE6, #833AB4); color: white;">
+                                    <i class="fab fa-instagram me-1"></i>Seguir
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mapa de ubicación -->
+        <div class="contact-card mt-5 animate-card" style="animation-delay: 0.6s;">
+            <h3 class="mb-4" style="color: var(--morado);">
+                <i class="fas fa-map-marked-alt me-2"></i>Nuestra ubicación
+            </h3>
+            <div class="map-container">
+                <div class="ratio ratio-16x9">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.795702666071!2d-78.497385!3d-0.18074999999999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91d59a75a6d3a5a7%3A0x2c3e3b3b3b3b3b3b!2sQuito%2C%20Ecuador!5e0!3m2!1ses!2sec!4v1641234567890!5m2!1ses!2sec" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p class="mb-2">© 2025 Yoga Armonía — Paz, equilibrio y bienestar</p>
+            <p class="small mb-0">
+                <i class="fas fa-phone me-1"></i>+593 95 912 2527 | 
+                <i class="fas fa-envelope ms-2 me-1"></i>info@yogaarmonia.com
+            </p>
+        </div>
+    </footer>
+
+    <!-- Icono flotante de Telegram -->
+    <a href="https://t.me/IsabelSalas1_bot" target="_blank" 
+       class="floating-telegram"
+       title="Chatear por Telegram">
+        <i class="fab fa-telegram"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript para el formulario que envía a n8n -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Formulario de contacto
+        const contactForm = document.getElementById('contactForm');
+        
+        if (contactForm) {
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                
+                // Validación
+                const nombre = document.getElementById('nombre').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const mensaje = document.getElementById('mensaje').value.trim();
+                
+                if (!nombre || !email || !mensaje) {
+                    alert('🌸 Por favor, completa todos los campos obligatorios (*)');
+                    return;
+                }
+                
+                // Validar email
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    alert('✉️ Por favor, ingresa un correo electrónico válido');
+                    return;
+                }
+                
+                // Deshabilitar botón y mostrar carga
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Enviando...';
+                
+                const formData = {
+                    nombre: nombre,
+                    email: email,
+                    telegram: document.getElementById('telegram').value.trim(),
+                    mensaje: mensaje,
+                    fecha: new Date().toISOString(),
+                    origen: 'Formulario Web Yoga Armonía',
+                    pagina: 'contacto.html'
+                };
+                
+                // 🔴 REEMPLAZA CON TU WEBHOOK REAL DE N8N
+                const webhookURL = 'https://mariaisabel1706.app.n8n.cloud/webhook/792bbbba-fdcf-44e5-939d-3ca25cc35236';
+                
+                try {
+                    const response = await fetch(webhookURL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                    
+                    if (response.ok) {
+                        // Efecto visual de éxito
+                        submitBtn.style.background = 'linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%)';
+                        submitBtn.innerHTML = '<i class="fas fa-check me-2"></i>¡Enviado!';
+                        
+                        setTimeout(() => {
+                            alert('🌸 ¡Mensaje enviado correctamente! Te contactaremos pronto.');
+                            contactForm.reset();
+                            
+                            // Restaurar botón
+                            submitBtn.disabled = false;
+                            submitBtn.style.background = 'linear-gradient(135deg, var(--rosa) 0%, var(--morado) 100%)';
+                            submitBtn.innerHTML = originalText;
+                        }, 500);
+                    } else {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                } catch (error) {
+                    console.error('Error en el envío:', error);
+                    submitBtn.innerHTML = '<i class="fas fa-times me-2"></i>Error';
+                    
+                    setTimeout(() => {
+                        alert('❌ Hubo un error al enviar el mensaje. Por favor, intenta de nuevo.');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalText;
+                    }, 500);
+                }
+            });
+        }
+        
+        // Mejorar enlaces de Telegram para móviles
+        const telegramLinks = document.querySelectorAll('a[href*="t.me"]');
+        telegramLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Para dispositivos móviles, intentar abrir en app
+                if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+                    const appLink = this.href.replace('https://', 'tg://');
+                    window.location.href = appLink;
+                    
+                    // Si no se abre la app, volver al enlace web después de 1 segundo
+                    setTimeout(() => {
+                        window.location.href = this.href;
+                    }, 1000);
+                    
+                    e.preventDefault();
+                }
+            });
+        });
+    });
+    </script>
+    
+    <!-- SCRIPT PARA EL CHATBOT DE N8N -->
+    <script type="module">
+        import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+        
+        createChat({
+            // 🔴 REEMPLAZA CON TU WEBHOOK REAL DEL CHATBOT
+            webhookUrl: 'https://mariaisabel1706.app.n8n.cloud/webhook/c8096fbf-f31d-46ca-a71d-80a6c40f013d/chat',
+            
+            webhookConfig: {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Chat-Source': 'YogaArmoniaContactoPage'
+                }
+            },
+            
+            mode: 'window',
+            
+            chatInputKey: 'message',
+            chatSessionKey: 'sessionId',
+            loadPreviousSession: true,
+            
+            metadata: {
+                website: 'Yoga Armonía',
+                pageUrl: window.location.href,
+                pageName: 'Contacto',
+                userId: 'guest_' + Math.random().toString(36).substr(2, 9),
+                theme: 'rosa'
+            },
+            
+            showWelcomeScreen: true,
+            defaultLanguage: 'es',
+            
+            initialMessages: [
+                '¡Hola! 🌸',
+                'Soy Armonía, tu asistente virtual de Yoga Armonía. ¿Necesitas ayuda con algo?'
+            ],
+            
+            i18n: {
+                es: {
+                    title: 'Asistente Yoga Armonía 🌸',
+                    subtitle: '¿En qué puedo ayudarte hoy?',
+                    footer: 'Yoga Armonía © 2025',
+                    getStarted: 'Nueva Conversación',
+                    inputPlaceholder: 'Escribe tu pregunta aquí...',
+                }
+            },
+            
+            enableStreaming: false,
+            
+            // Personalización visual ROSADA
+            theme: {
+                primaryColor: '#ff85a2',
+                secondaryColor: '#e84393',
+                containerMaxWidth: '400px',
+                position: 'bottom-right',
+                bannerBackgroundColor: '#ff85a2',
+                bannerTextColor: '#ffffff',
+                buttonTextColor: '#ffffff',
+                messageBackgroundColor: '#fff0f3',
+                userMessageBackgroundColor: '#ff85a2',
+                userMessageTextColor: '#ffffff',
+                borderRadius: '15px'
+            },
+            
+            showContactForm: false,
+            showSourceDocuments: false,
+            allowEmptySubmit: false,
+            
+            // Botones personalizados con temática yoga
+            quickReplies: [
+                {
+                    text: '🌸 Horarios',
+                    value: '¿Cuáles son los horarios de las clases?'
+                },
+                {
+                    text: '💰 Precios',
+                    value: '¿Cuánto cuestan las clases de yoga?'
+                },
+                {
+                    text: '🧘 Tipos de yoga',
+                    value: '¿Qué tipos de yoga ofrecen?'
+                },
+                {
+                    text: '📍 Ubicación',
+                    value: '¿Dónde están ubicados?'
+                }
+            ]
+        });
+        
+        console.log('🌸 Chatbot de Yoga Armonía cargado en página de contacto');
+    </script>
+</body>
+</html>

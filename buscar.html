@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar - Yoga Center</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --rosa: #f7c6d9;
+            --rosa-claro: #ffe9f2;
+            --celeste: #c7e9f7;
+            --celeste-claro: #e8f8ff;
+            --morado-suave: #d8c8ff;
+            --texto: #444;
+        }
+
+        body {
+            background: linear-gradient(to bottom right, var(--celeste-claro), var(--rosa-claro));
+            font-family: 'Segoe UI', sans-serif;
+            color: var(--texto);
+        }
+
+        .navbar {
+            background: linear-gradient(to right, var(--rosa), var(--celeste)) !important;
+        }
+
+        .card {
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+            background: white;
+        }
+
+        .btn-celeste {
+            background-color: var(--celeste);
+            color: #444;
+            font-weight: bold;
+            border-radius: 10px;
+        }
+        .btn-celeste:hover {
+            background-color: #a9d8eb;
+        }
+
+        table th {
+            background-color: var(--morado-suave);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark shadow">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Yoga Center</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a href="index.html" class="nav-link">Inicio</a></li>
+        <li class="nav-item"><a href="registro.html" class="nav-link">Registro</a></li>
+        <li class="nav-item"><a href="buscar.html" class="nav-link active">Buscar</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+    <h2 class="text-center fw-bold" style="color:#d87bad;">Buscar Registros</h2>
+
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-6">
+
+            <div class="card">
+                <form action="buscar_registro.php" method="GET">
+
+                    <label class="mt-2">Buscar por Nombre</label>
+                    <input type="text" name="nombre" class="form-control" placeholder="Ej: Ana López" required>
+
+                    <button class="btn btn-celeste w-100 mt-4">Buscar</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<footer class="text-center mt-5 p-3" style="background: linear-gradient(to right, var(--celeste), var(--rosa));">
+    © 2025 Yoga Center - Todos los derechos reservados
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

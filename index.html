@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoga Armonía</title>
+    
+    <!-- ESTILOS PARA EL FORMULARIO Y PÁGINA - TEMA ROSADO -->
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            color: #5a3d5c;
+            background-color: #fff5f7;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #ff85a2;
+        }
+        
+        h1 {
+            color: #d81b60;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .tagline {
+            color: #8e44ad;
+            font-size: 1.2em;
+        }
+        
+        section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.1);
+            border: 1px solid #ffe4ec;
+        }
+        
+        h2 {
+            color: #e84393;
+            margin-top: 0;
+            border-left: 4px solid #ff85a2;
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #8e44ad;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffccd5;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: all 0.3s;
+            background-color: #fff9fb;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            border-color: #ff85a2;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 133, 162, 0.2);
+            background-color: white;
+        }
+        
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        button[type="submit"] {
+            background: linear-gradient(135deg, #ff85a2 0%, #e84393 100%);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+        }
+        
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(232, 67, 147, 0.3);
+            background: linear-gradient(135deg, #ff95b2 0%, #f853a3 100%);
+        }
+        
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+        
+        button[type="submit"]:disabled {
+            background: #ffccd5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .required {
+            color: #ff4757;
+        }
+        
+        small {
+            display: block;
+            color: #a55eea;
+            margin-top: 5px;
+            font-size: 0.9em;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            padding: 20px;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe4ec 100%);
+            border-radius: 10px;
+            border-left: 4px solid #ff85a2;
+            transition: transform 0.3s;
+        }
+        
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-item strong {
+            color: #d81b60;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-link {
+            background: linear-gradient(135deg, #ff85a2 0%, #e84393 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 67, 147, 0.3);
+            text-decoration: none;
+            color: white;
+        }
+        
+        .chat-notice {
+            background: linear-gradient(135deg, #ffe4ec 0%, #ffccd5 100%);
+            border-left: 4px solid #ff85a2;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+        
+        .chat-notice strong {
+            color: #d81b60;
+        }
+        
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #ff85a2, transparent);
+            margin: 40px 0;
+        }
+        
+        /* Decoraciones rosadas */
+        .pink-decoration {
+            position: relative;
+        }
+        
+        .pink-decoration::before {
+            content: "🌸";
+            position: absolute;
+            left: -40px;
+            top: 10px;
+            font-size: 24px;
+        }
+        
+        /* Animación para el formulario */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        section {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        /* Botón de WhatsApp flotante */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 100px;
+            right: 40px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.3);
+        }
+        
+        /* Estilo para las listas */
+        ul {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+        
+        ul li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        ul li::before {
+            content: "💮";
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            section {
+                padding: 20px;
+            }
+            
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .whatsapp-float {
+                bottom: 80px;
+                right: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+    
+    <!-- ESTILOS DEL CHATBOT N8N -->
+    <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+</head>
+<body>
+    <header>
+        <h1>🌸 Yoga Armonía</h1>
+        <p class="tagline">Equilibrio y paz interior en tonos suaves</p>
+    </header>
+    
+    <!-- SECCIÓN DEL FORMULARIO DE CONTACTO -->
+    <section class="pink-decoration">
+        <h2>💌 Envíanos un mensaje</h2>
+        <p style="color: #8e44ad; margin-bottom: 20px;">¿Tienes alguna pregunta específica? Completa este formulario y te responderemos personalmente.</p>
+        
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="nombre">Nombre completo <span class="required">*</span></label>
+                <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre completo">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Correo electrónico <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required placeholder="ejemplo@email.com">
+            </div>
+
+            
+            <div class="form-group">
+                <label for="mensaje">Mensaje <span class="required">*</span></label>
+                <textarea id="mensaje" name="mensaje" required placeholder="Cuéntanos qué necesitas o en qué podemos ayudarte..."></textarea>
+            </div>
+            
+            <button type="submit">
+                <span style="display: inline-block; transform: translateY(2px);">💖</span> Enviar mensaje
+            </button>
+        </form>
+    </section>
+    
+    <!-- SECCIÓN DE CHATBOT -->
+    <section>
+        <h2>🤖 Asistente Virtual</h2>
+        <p>Habla con nuestro asistente virtual para consultas inmediatas sobre:</p>
+        <ul>
+            <li>Horarios de clases</li>
+            <li>Tipos de yoga que ofrecemos</li>
+            <li>Precios y promociones especiales</li>
+            <li>Ubicación y facilidades</li>
+            <li>Clases para principiantes</li>
+        </ul>
+        
+        <div class="chat-notice">
+            <p><strong>💡 ¿Cómo usar el chatbot?</strong></p>
+            <p>Haz clic en el ícono rosado en la esquina inferior derecha para comenzar una conversación. ¡Estamos aquí para ayudarte! 🌸</p>
+        </div>
+    </section>
+    
+    <hr>
+    
+    <!-- INFORMACIÓN DE CONTACTO -->
+    <section>
+        <h2>📞 Información de contacto</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <strong>📍 Dirección:</strong>
+                Calle Yoga 123, Centro, Ciudad
+            </div>
+            <div class="contact-item">
+                <strong>📱 Teléfono:</strong>
+                +1 (234) 567-890
+            </div>
+            <div class="contact-item">
+                <strong>✉️ Email:</strong>
+                info@yogaarmonia.com
+            </div>
+            <div class="contact-item">
+                <strong>⏰ Horario:</strong>
+                Lunes a Sábado<br>
+                6:00 AM - 8:00 PM
+            </div>
+        </div>
+    </section>
+    
+    <!-- REDES SOCIALES -->
+    <section>
+        <h2>🌐 Síguenos en redes</h2>
+        <div class="social-links">
+            <a href="https://t.me/YogaArmonia" class="social-link" target="_blank">
+                📱 Telegram @YogaArmonia
+            </a>
+            <a href="https://wa.me/1234567890" class="social-link" target="_blank">
+                💬 WhatsApp +1 234 567 890
+            </a>
+            <a href="https://facebook.com/YogaArmonia" class="social-link" target="_blank">
+                👍 Facebook /YogaArmonia
+            </a>
+            <a href="https://instagram.com/yoga_armonia" class="social-link" target="_blank">
+                📸 Instagram @yoga_armonia
+            </a>
+        </div>
+    </section>
+    
+    <!-- Botón de WhatsApp flotante -->
+    <a href="https://wa.me/1234567890" class="whatsapp-float" target="_blank" title="Escríbenos por WhatsApp">
+        💬
+    </a>
+    
+    <!-- ============ SCRIPTS ============ -->
+    
+    <!-- SCRIPT PARA EL FORMULARIO DE CONTACTO -->
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            const originalEmoji = submitBtn.querySelector('span')?.innerHTML || '💖';
+            
+            // Validación básica
+            const nombre = document.getElementById('nombre').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const mensaje = document.getElementById('mensaje').value.trim();
+            
+            if (!nombre || !email || !mensaje) {
+                alert('🌸 Por favor, completa todos los campos obligatorios (*)');
+                return;
+            }
+            
+            // Validar email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('✉️ Por favor, ingresa un correo electrónico válido');
+                return;
+            }
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span style="display: inline-block; animation: spin 1s linear infinite;">⏳</span> Enviando...';
+            
+            const formData = {
+                nombre: nombre,
+                email: email,
+                mensaje: mensaje,
+                fecha: new Date().toISOString(),
+                origen: 'Formulario Web Yoga Armonía',
+                tema: 'rosa'
+            };
+            
+            // 🔴🔴🔴 REEMPLAZA CON TU WEBHOOK REAL DEL FORMULARIO 🔴🔴🔴
+            const formWebhookURL = 'https://mariaisabel1706.app.n8n.cloud/webhook/URL-DEL-FORMULARIO';
+            
+            try {
+                const response = await fetch(formWebhookURL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                if (response.ok) {
+                    // Efecto visual de éxito
+                    submitBtn.style.background = 'linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%)';
+                    submitBtn.innerHTML = '<span>✅</span> ¡Enviado!';
+                    
+                    setTimeout(() => {
+                        alert('🌸 ¡Mensaje enviado correctamente! Te contactaremos en menos de 24 horas.');
+                        document.getElementById('contactForm').reset();
+                    }, 500);
+                    
+                    // Restaurar botón después de 2 segundos
+                    setTimeout(() => {
+                        submitBtn.disabled = false;
+                        submitBtn.style.background = 'linear-gradient(135deg, #ff85a2 0%, #e84393 100%)';
+                        submitBtn.innerHTML = `<span>${originalEmoji}</span> ${originalText}`;
+                    }, 2000);
+                } else {
+                    throw new Error(`Error HTTP: ${response.status}`);
+                }
+            } catch (error) {
+                console.error('Error en el envío:', error);
+                submitBtn.innerHTML = '<span>❌</span> Error';
+                setTimeout(() => {
+                    alert('❌ Hubo un error al enviar el mensaje. Por favor, intenta de nuevo o contáctanos directamente.');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = `<span>${originalEmoji}</span> ${originalText}`;
+                }, 500);
+            }
+        });
+        
+        // Animación para el botón de enviar
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Efecto visual en los campos
+        document.querySelectorAll('#contactForm input, #contactForm textarea').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateY(-5px)';
+                this.parentElement.style.transition = 'transform 0.3s';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'translateY(0)';
+            });
+            
+            // Validación en tiempo real
+            input.addEventListener('input', function() {
+                if (this.checkValidity()) {
+                    this.style.borderColor = '#ff85a2';
+                    this.style.boxShadow = '0 0 0 3px rgba(255, 133, 162, 0.1)';
+                } else {
+                    this.style.borderColor = '#ff4757';
+                }
+            });
+        });
+    </script>
+    
+    <!-- SCRIPT PARA EL CHATBOT DE N8N -->
+    <script type="module">
+        import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+        
+        createChat({
+            // 🔴🔴🔴 REEMPLAZA CON TU WEBHOOK REAL DEL CHATBOT 🔴🔴🔴
+            webhookUrl: 'https://mariaisabel1706.app.n8n.cloud/webhook-test/53c40f79-bae8-4cae-a49e-4454bb1a49c1',
+            
+            webhookConfig: {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Chat-Source': 'YogaArmoniaWebsite',
+                    'X-Theme': 'rosa'
+                }
+            },
+            
+            mode: 'window',
+            
+            chatInputKey: 'message',
+            chatSessionKey: 'sessionId',
+            loadPreviousSession: true,
+            
+            metadata: {
+                website: 'Yoga Armonía',
+                pageUrl: window.location.href,
+                userId: 'guest_' + Math.random().toString(36).substr(2, 9),
+                theme: 'rosa'
+            },
+            
+            showWelcomeScreen: true,
+            defaultLanguage: 'es',
+            
+            initialMessages: [
+                '¡Hola! 🌸',
+                'Soy Armonía, tu asistente virtual de yoga. ¿En qué puedo ayudarte hoy?'
+            ],
+            
+            i18n: {
+                en: {
+                    title: 'Yoga Harmony Assistant 🌸',
+                    subtitle: "I'm here to help you find your inner peace",
+                    footer: 'Yoga Armonía © 2024',
+                    getStarted: 'Start New Chat',
+                    inputPlaceholder: 'Ask me about yoga classes, schedules, or prices...',
+                },
+                es: {
+                    title: 'Asistente Yoga Armonía 🌸',
+                    subtitle: 'Estoy aquí para ayudarte a encontrar tu paz interior',
+                    footer: 'Yoga Armonía © 2024',
+                    getStarted: 'Nueva Conversación',
+                    inputPlaceholder: 'Pregúntame sobre clases, horarios o precios...',
+                }
+            },
+            
+            enableStreaming: false,
+            
+            // Personalización visual ROSADA
+            theme: {
+                primaryColor: '#ff85a2',
+                secondaryColor: '#e84393',
+                containerMaxWidth: '400px',
+                position: 'bottom-right',
+                bannerBackgroundColor: '#ff85a2',
+                bannerTextColor: '#ffffff',
+                buttonTextColor: '#ffffff',
+                messageBackgroundColor: '#fff0f3',
+                userMessageBackgroundColor: '#ff85a2',
+                userMessageTextColor: '#ffffff',
+                borderRadius: '15px'
+            },
+            
+            showContactForm: false,
+            showSourceDocuments: false,
+            allowEmptySubmit: false,
+            
+            // Botones personalizados con temática yoga
+            quickReplies: [
+                {
+                    text: '🌸 Horarios',
+                    value: '¿Cuáles son los horarios de las clases?'
+                },
+                {
+                    text: '💰 Precios',
+                    value: '¿Cuánto cuestan las clases de yoga?'
+                },
+                {
+                    text: '🧘 Tipos de yoga',
+                    value: '¿Qué tipos de yoga ofrecen?'
+                },
+                {
+                    text: '📍 Ubicación',
+                    value: '¿Dónde están ubicados?'
+                }
+            ],
+            
+            // Configuración adicional
+            autoFocus: true,
+            showHeader: true,
+            showFooter: true,
+            persistentMenu: [
+                {
+                    title: '📞 Contactar',
+                    payload: 'Quiero contactar con un humano'
+                },
+                {
+                    title: '📅 Agendar',
+                    payload: 'Quiero agendar una clase de prueba'
+                },
+                {
+                    title: '🌸 Información',
+                    payload: 'Dame información general sobre Yoga Armonía'
+                }
+            ]
+        });
+        
+        console.log('🌸 Chatbot de Yoga Armonía cargado correctamente');
+        
+        // Efecto de confeti al cargar el chatbot
+        setTimeout(() => {
+            console.log('💖 Página lista - Diseño rosado activado');
+        }, 1000);
+    </script>
+</body>
+</html>
